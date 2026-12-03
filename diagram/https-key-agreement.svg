@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="title description">
+  <title id="title">Why use a hybrid HTTPS handshake?</title>
+  <desc id="description">A browser verifies the server’s certificate. In the first TLS 1.3 handshake, the browser and server agree on a secret to derive symmetric session keys. An older client can use classical X25519. A compatible client can use X25519MLKEM768, combining X25519 and post-quantum ML-KEM-768. ML-KEM-768 helps protect recorded traffic against future quantum attacks. X25519 preserves classical protection if ML-KEM-768 is weakened.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #17292d; }
+      .heading { font-weight: 700; letter-spacing: -1px; }
+      .small { font-size: 17px; }
+      .mono { font-family: Menlo, Consolas, monospace; }
+      .muted { fill: #465963; }
+      .green { fill: #12634f; }
+      .white { fill: #ffffff; }
+    </style>
+  </defs>
+  <rect width="1200" height="608" fill="#ffffff"/>
+  <g id="heading">
+    <text x="50" y="40" class="mono muted" font-size="16">TLS 1.3  /  TCP 443</text>
+    <text x="46" y="107" class="heading" font-size="53" style="letter-spacing:-2.3px">Why use a hybrid HTTPS handshake?</text>
+    <text x="49" y="148" class="muted" font-size="22">
+      <tspan x="49">On the first connection, your browser checks the server’s certificate to verify its identity.</tspan>
+      <tspan x="49" dy="29">The two sides agree on a secret and use it to derive encryption keys.</tspan>
+    </text>
+  </g>
+
+  <!-- Each horizontal path is an alternative for a single TLS handshake. -->
+  <g id="handshake" transform="translate(0 -25)">
+    <g id="alternative-paths" fill="none" stroke-width="3" stroke-linecap="round">
+      <path d="M780 286h31q14 0 14 14v36q0 13 13 13h26" stroke="#a8b4b8"/>
+      <path d="M780 413h31q14 0 14-14v-37q0-13 13-13h26" stroke="#47957e"/>
+      <path d="m858 343 8 6-8 6" stroke="#476761" stroke-linejoin="round"/>
+    </g>
+    <g id="classical-agreement">
+      <rect x="49" y="235" width="731" height="102" rx="15" fill="#f4f6f7" stroke="#dce3e5" stroke-width="1.5"/>
+      <text x="72" y="279" class="heading" font-size="27">Classical agreement</text>
+      <text x="73" y="309" class="small muted">Compatibility for older browsers</text>
+      <rect x="377" y="263" width="141" height="46" rx="9" fill="white" stroke="#b9c6cd" stroke-width="1.5"/>
+      <text x="447.5" y="293" class="mono" text-anchor="middle" font-size="20">X25519</text>
+    </g>
+    <g id="hybrid-agreement">
+      <rect x="49" y="357" width="731" height="112" rx="15" fill="#eaf7f1" stroke="#b6d9ca" stroke-width="1.5"/>
+      <text x="72" y="406" class="heading" font-size="27">Hybrid agreement</text>
+      <text x="73" y="436" class="mono green" font-size="17">X25519MLKEM768</text>
+      <rect x="377" y="390" width="141" height="46" rx="9" fill="white" stroke="#b9c6cd" stroke-width="1.5"/>
+      <text x="447.5" y="420" class="mono" text-anchor="middle" font-size="20">X25519</text>
+      <path d="M534 413h17m-8.5-8.5v17" stroke="#377161" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="567" y="390" width="185" height="46" rx="9" fill="#ceecdd" stroke="#74ae95" stroke-width="1.5"/>
+      <text x="659.5" y="420" class="mono green" text-anchor="middle" font-size="20" font-weight="bold">ML-KEM-768</text>
+    </g>
+    <g id="session-keys">
+      <rect x="878" y="253" width="274" height="192" rx="16" fill="#173933"/>
+      <g transform="translate(900 277)" fill="none" stroke="#95e6c7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="10" cy="11" r="8"/><path d="M18 11h21m-4 0v6m-6-6v4"/>
+      </g>
+      <text x="900" y="338" class="heading white" font-size="29">Session keys</text>
+      <text x="900" y="370" font-size="20" style="fill:#e2f1e8">
+        <tspan x="900">These symmetric keys</tspan>
+        <tspan x="900" dy="26">encrypt every request</tspan>
+        <tspan x="900" dy="26">and reply.</tspan>
+      </text>
+    </g>
+
+  </g>
+  <path d="M49 478h1103" fill="none" stroke="#d6dfdd" stroke-width="1.5"/>
+  <g id="quantum-protection">
+    <text x="49" y="519" class="heading" font-size="24">If a quantum computer breaks X25519</text>
+    <text x="49" y="551" class="muted" font-size="20">
+      <tspan x="49">Post-quantum ML-KEM-768 helps protect traffic</tspan>
+      <tspan x="49" dy="26">recorded today from being decrypted later.</tspan>
+    </text>
+  </g>
+  <g id="classical-protection">
+    <text x="627" y="519" class="heading" font-size="24">If researchers find a flaw in ML-KEM-768</text>
+    <text x="627" y="551" class="muted" font-size="20">
+      <tspan x="627">X25519 still protects the shared secret against</tspan>
+      <tspan x="627" dy="26">classical attacks.</tspan>
+    </text>
+  </g>
+</svg>
