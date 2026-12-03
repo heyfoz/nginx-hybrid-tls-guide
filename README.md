@@ -6,6 +6,12 @@ Give compatible browsers and apps post-quantum protection on their first HTTPS c
 
 [Editable diagram](diagram/https-key-agreement.svg) · [Deployment example](case-study.md)
 
+## Why prepare now?
+
+In its December 2, 2026 guidance for U.S. National Security Systems, NSA wrote, “Adversaries are already collecting encrypted information to decrypt once the capabilities become available.” [NSA statement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+
+Consider a medical record sent over HTTPS today. Someone could save the encrypted exchange and try to read it years later, while the record is still sensitive. NIST has encouraged administrators to begin adopting its finalized post-quantum standards, including ML-KEM, because migration takes time. [NIST guidance](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)
+
 ## How it works
 
 The browser and server agree on a secret during the TLS handshake. With X25519MLKEM768, each side combines the secret from X25519 with a second secret from ML-KEM-768. TLS derives session keys from the combined result. If a future quantum computer breaks X25519, ML-KEM-768 can still protect recorded traffic. If a weakness is found in ML-KEM-768, X25519 still provides classical protection. [IETF hybrid handshake specification, §4](https://datatracker.ietf.org/doc/html/rfc10024#section-4) · [NIST ML-KEM standard](https://csrc.nist.gov/pubs/fips/203/final)
