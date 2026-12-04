@@ -1,6 +1,6 @@
 # Hybrid HTTPS with nginx
 
-Give compatible browsers and apps post-quantum protection on their first HTTPS connection. This guide uses TLS 1.3 with **X25519MLKEM768** and keeps classical key agreement available for older clients.
+Give compatible browsers and apps post-quantum key agreement on their first HTTPS connection. This guide uses TLS 1.3 with **X25519MLKEM768** and keeps classical key agreement available for older clients.
 
 ![Two ways to establish HTTPS session keys. Classical uses X25519. Hybrid combines X25519 with ML-KEM-768 to protect recorded traffic against future quantum attacks.](diagram/https-key-agreement.png)
 
@@ -19,6 +19,12 @@ The browser and server agree on a secret during the TLS handshake. With X25519ML
 Offering X25519 on its own lets older clients connect. A hybrid-capable client uses both methods in a single handshake. [IETF rationale for hybrid key agreement](https://datatracker.ietf.org/doc/html/rfc9954#section-1.2)
 
 The browser uses the server’s certificate and signature to verify its identity. Symmetric encryption protects the requests and replies. [TLS 1.3 protocol overview](https://datatracker.ietf.org/doc/html/rfc9846#section-2)
+
+## What about post-quantum signatures?
+
+A TLS 1.3 connection can negotiate **X25519MLKEM768** and still authenticate the server with **ECDSA**. In the handshake output, `Negotiated TLS1.3 group` tells you how the peers established session keys. `Signature type` tells you how the server proved possession of its certificate’s private key. The client also validates the certificate chain and hostname. [TLS 1.3 CertificateVerify](https://datatracker.ietf.org/doc/html/rfc9846#section-4.4.3)
+
+Signatures also protect software before nginx ever serves it. A deployment service can verify that a trusted publisher approved the exact build for staging and reject a changed file before installation. The companion guide shows how to implement this with **ML-DSA** or **SLH-DSA**, and how to test an **ML-DSA certificate** on a private nginx listener. [Post-quantum signatures in practice](https://github.com/heyfoz/post-quantum-signatures-guide) · [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) · [NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)
 
 ## Enable it on an existing HTTPS server
 
